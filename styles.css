@@ -145,6 +145,15 @@ button, summary, a { font: inherit; }
 .step-number { background: #fff3cd; border-radius: 999px; color: #7a4f01; display: inline-flex; font-size: .78rem; font-weight: 800; letter-spacing: .035em; padding: .2rem .55rem; text-transform: uppercase; }
 .tip { background: #eff8ff; border-left: 4px solid var(--blue); border-radius: 4px; margin: .8rem 0 0; padding: .65rem .75rem; }
 .measure-guide { background: #f9fafb; }
+.answer-check { border: 1px solid #b2ccff; border-radius: 8px; margin-top: .85rem; overflow-x: auto; }
+.answer-check > summary { background: #eff4ff; color: #1849a9; cursor: pointer; font-weight: 800; padding: .65rem .75rem; }
+.answer-check[open] > summary { border-bottom: 1px solid #b2ccff; }
+.answer-check table { border-collapse: collapse; font-size: .9rem; min-width: 460px; width: 100%; }
+.answer-check th,
+.answer-check td { border-bottom: 1px solid #e4e7ec; padding: .5rem .6rem; text-align: left; vertical-align: top; }
+.answer-check tr:last-child th,
+.answer-check tr:last-child td { border-bottom: 0; }
+.answer-check th { background: #f9fafb; color: #344054; white-space: nowrap; }
 
 .workspace { min-height: 0; }
 .workspace iframe { background: #fff; border: 0; display: block; height: 100%; width: 100%; }

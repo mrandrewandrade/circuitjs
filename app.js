@@ -2,10 +2,10 @@
   "use strict";
 
   const CIRCUITS = {
-    series: "aa-series-resistors.txt",
-    parallel: "aa-parallel-resistors.txt",
-    ohms: "aa-ohms-current.txt",
-    mixed: "aa-mixed-resistors.txt",
+    questionA: "aa-series-resistors.txt",
+    questionB: "aa-parallel-resistors.txt",
+    questionC: "aa-mixed-resistors.txt",
+    questionD: "aa-question-d-resistors.txt",
     blank: "aa-new-circuit.txt"
   };
 
@@ -16,7 +16,7 @@
 
   function simulatorUrl(circuit) {
     const url = new URL("sim/circuitjs.html", window.location.href);
-    url.searchParams.set("startCircuit", CIRCUITS[circuit] || CIRCUITS.series);
+    url.searchParams.set("startCircuit", CIRCUITS[circuit] || CIRCUITS.questionA);
     url.searchParams.set("whiteBackground", "true");
     url.searchParams.set("conventionalCurrent", "true");
     url.searchParams.set("usResistors", "true");
@@ -24,7 +24,7 @@
   }
 
   function selectCircuit(circuit, updateHistory = true) {
-    if (!CIRCUITS[circuit]) circuit = "ohms";
+    if (!CIRCUITS[circuit]) circuit = "questionA";
     const url = simulatorUrl(circuit);
     simulator.src = url.toString();
     simOnly.href = url.toString();
@@ -42,6 +42,6 @@
     button.addEventListener("click", () => selectCircuit(button.dataset.circuit));
   });
 
-  const initial = new URLSearchParams(window.location.search).get("lesson") || "ohms";
+  const initial = new URLSearchParams(window.location.search).get("lesson") || "questionA";
   selectCircuit(initial, false);
 })();
