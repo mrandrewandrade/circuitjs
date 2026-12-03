@@ -7,8 +7,8 @@
   <meta name="description" content="An interactive electronics lab powered by CircuitJS.">
   <title>AA Circuit Lab</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1">
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
   <header class="labbar">
@@ -21,24 +21,96 @@
     </a>
 
     <nav class="lessons" aria-label="Starter circuits">
-      <button type="button" data-circuit="series" aria-pressed="true">Series</button>
+      <button type="button" data-circuit="ohms" aria-pressed="true">1 resistor</button>
+      <button type="button" data-circuit="series" aria-pressed="false">2 in series</button>
       <button type="button" data-circuit="parallel" aria-pressed="false">Parallel</button>
-      <button type="button" data-circuit="ohms" aria-pressed="false">Ohm’s law</button>
-      <button type="button" data-circuit="blank" aria-pressed="false">Blank circuit</button>
+      <button type="button" data-circuit="mixed" aria-pressed="false">Mixed</button>
+      <button type="button" data-circuit="blank" aria-pressed="false">Build your own</button>
     </nav>
 
     <div class="lab-actions">
       <details class="help">
-        <summary>Measure &amp; edit</summary>
+        <summary>Build guide</summary>
         <div class="help-card">
-          <strong>Try this</strong>
-          <ol>
-            <li>Watch the moving dots to compare current.</li>
-            <li>Double-click a resistor to change its resistance.</li>
-            <li>Right-click a component and choose <em>View in Scope</em>.</li>
-            <li>Use <em>Draw</em> to add meters, sources, LEDs, and more.</li>
-          </ol>
-          <p>Current is shown by the ammeters in the starter circuits. Hover over any component for live voltage, current, resistance, and power.</p>
+          <header class="guide-heading">
+            <span class="eyebrow">Student build guide</span>
+            <strong>Build four basic circuits</strong>
+            <p>Use the examples to check your work, then rebuild each circuit in <em>Build your own</em>.</p>
+          </header>
+
+          <section class="guide-section power-guide">
+            <span class="step-number">Start here</span>
+            <h2>Add and edit the power supply</h2>
+            <ol>
+              <li>Select <a href="?lesson=blank">Build your own</a>.</li>
+              <li>Open <strong>Draw → Inputs and Sources</strong> and choose <strong>Add Voltage Source (2-terminal)</strong>.</li>
+              <li>Click and drag vertically to place the power supply.</li>
+              <li>Double-click the supply, enter <strong>10</strong> in <strong>Voltage</strong>, then select <strong>OK</strong>.</li>
+            </ol>
+            <p class="tip"><strong>Tip:</strong> Double-click any component later to change its value.</p>
+          </section>
+
+          <section class="guide-section">
+            <div class="guide-title"><span class="step-number">Circuit 1</span><a href="?lesson=ohms">Open example</a></div>
+            <h2>One resistor</h2>
+            <pre aria-label="One resistor circuit">+ ─── R1 ─── −
+│           │
+└─ supply ──┘</pre>
+            <ol>
+              <li>Choose <strong>Draw → Add Resistor</strong>, then drag to place R1.</li>
+              <li>Choose <strong>Draw → Add Wire</strong> and connect the supply and resistor in one closed loop.</li>
+              <li>Double-click R1 and set its resistance to <strong>1000 Ω</strong>.</li>
+              <li>Choose <strong>Draw → Outputs and Labels → Add Ammeter</strong> and place it in the loop, or hover over R1 to read the current.</li>
+            </ol>
+          </section>
+
+          <section class="guide-section">
+            <div class="guide-title"><span class="step-number">Circuit 2</span><a href="?lesson=series">Open example</a></div>
+            <h2>Two resistors in series</h2>
+            <pre aria-label="Two resistors in series">+ ── R1 ── R2 ── −</pre>
+            <ol>
+              <li>Add R1, then place R2 directly after it with no branch between them.</li>
+              <li>Wire the far end of R2 back to the supply to close the loop.</li>
+              <li>Set R1 to <strong>100 Ω</strong> and R2 to <strong>200 Ω</strong>.</li>
+              <li>Measure the current before and after each resistor. It should be the same everywhere.</li>
+            </ol>
+          </section>
+
+          <section class="guide-section">
+            <div class="guide-title"><span class="step-number">Circuit 3</span><a href="?lesson=parallel">Open example</a></div>
+            <h2>Two resistors in parallel</h2>
+            <pre aria-label="Two resistors in parallel">+ ──┬── R1 ──┬── −
+   └── R2 ──┘</pre>
+            <ol>
+              <li>Make a top rail from the positive supply and a bottom return rail to the negative supply.</li>
+              <li>Place R1 between the two rails.</li>
+              <li>Place R2 on a second branch between those same two rails.</li>
+              <li>Measure both branch currents and the total current. The branch currents should add to the total.</li>
+            </ol>
+          </section>
+
+          <section class="guide-section">
+            <div class="guide-title"><span class="step-number">Circuit 4</span><a href="?lesson=mixed">Open example</a></div>
+            <h2>One series resistor with a parallel pair</h2>
+            <pre aria-label="One resistor in series with two parallel resistors">+ ── R1 ──┬── R2 ──┬── −
+         └── R3 ──┘</pre>
+            <ol>
+              <li>Place R1 before the point where the wire splits.</li>
+              <li>After R1, split the wire into two branches.</li>
+              <li>Put R2 in one branch and R3 in the other, then join the branches again.</li>
+              <li>Use three resistors: a parallel section needs two branches, so this mixed circuit cannot be built with only two resistors.</li>
+            </ol>
+          </section>
+
+          <section class="guide-section measure-guide">
+            <span class="step-number">Check your work</span>
+            <h2>Measure and troubleshoot</h2>
+            <ul>
+              <li>Moving dots show conventional current.</li>
+              <li>Right-click a component and choose <strong>View in Scope</strong> to graph it.</li>
+              <li>If no current flows, check that the circuit is a closed loop and every junction has connected.</li>
+            </ul>
+          </section>
         </div>
       </details>
       <a class="sim-only" data-sim-only href="sim/circuitjs.html">Simulator only</a>
@@ -49,7 +121,7 @@
     <iframe
       data-simulator
       title="Interactive CircuitJS electronics simulator"
-      src="sim/circuitjs.html?startCircuit=aa-series-resistors.txt&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;usResistors=true"
+      src="sim/circuitjs.html?startCircuit=aa-ohms-current.txt&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;usResistors=true"
       allow="clipboard-read; clipboard-write"
     ></iframe>
   </main>

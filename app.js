@@ -5,6 +5,7 @@
     series: "aa-series-resistors.txt",
     parallel: "aa-parallel-resistors.txt",
     ohms: "aa-ohms-current.txt",
+    mixed: "aa-mixed-resistors.txt",
     blank: "aa-new-circuit.txt"
   };
 
@@ -23,7 +24,7 @@
   }
 
   function selectCircuit(circuit, updateHistory = true) {
-    if (!CIRCUITS[circuit]) circuit = "series";
+    if (!CIRCUITS[circuit]) circuit = "ohms";
     const url = simulatorUrl(circuit);
     simulator.src = url.toString();
     simOnly.href = url.toString();
@@ -41,6 +42,6 @@
     button.addEventListener("click", () => selectCircuit(button.dataset.circuit));
   });
 
-  const initial = new URLSearchParams(window.location.search).get("lesson") || "series";
+  const initial = new URLSearchParams(window.location.search).get("lesson") || "ohms";
   selectCircuit(initial, false);
 })();
