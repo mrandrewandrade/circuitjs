@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101828">
+  <meta name="description" content="An interactive electronics lab powered by CircuitJS.">
+  <title>AA Circuit Lab</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="labbar">
+    <a class="brand" href="./" aria-label="AA Circuit Lab home">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M4 24h9m22 0h9M13 16v16m22-16v16M17 16h14v16H17z"/>
+        <circle cx="4" cy="24" r="2.5"/><circle cx="44" cy="24" r="2.5"/>
+      </svg>
+      <span><strong>AA Circuit Lab</strong><small>Powered by CircuitJS</small></span>
+    </a>
+
+    <nav class="lessons" aria-label="Starter circuits">
+      <button type="button" data-circuit="series" aria-pressed="true">Series</button>
+      <button type="button" data-circuit="parallel" aria-pressed="false">Parallel</button>
+      <button type="button" data-circuit="ohms" aria-pressed="false">Ohm’s law</button>
+      <button type="button" data-circuit="blank" aria-pressed="false">Blank circuit</button>
+    </nav>
+
+    <div class="lab-actions">
+      <details class="help">
+        <summary>Measure &amp; edit</summary>
+        <div class="help-card">
+          <strong>Try this</strong>
+          <ol>
+            <li>Watch the moving dots to compare current.</li>
+            <li>Double-click a resistor to change its resistance.</li>
+            <li>Right-click a component and choose <em>View in Scope</em>.</li>
+            <li>Use <em>Draw</em> to add meters, sources, LEDs, and more.</li>
+          </ol>
+          <p>Current is shown by the ammeters in the starter circuits. Hover over any component for live voltage, current, resistance, and power.</p>
+        </div>
+      </details>
+      <a class="sim-only" data-sim-only href="sim/circuitjs.html">Simulator only</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <iframe
+      data-simulator
+      title="Interactive CircuitJS electronics simulator"
+      src="sim/circuitjs.html?startCircuit=aa-series-resistors.txt&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;usResistors=true"
+      allow="clipboard-read; clipboard-write"
+    ></iframe>
+  </main>
+</body>
+</html>

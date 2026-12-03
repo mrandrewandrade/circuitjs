@@ -1,0 +1,2 @@
+$ 1 5.0E-6 10 50 5.0 50
+x 176 112 600 115 4 22 Blank\sworkspace:\suse\sDraw\sto\sadd\scomponents\sand\smeters.
